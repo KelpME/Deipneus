@@ -5,6 +5,11 @@ from fastapi import APIRouter, HTTPException, Request, Query
 from .models import IngredientIn, RecipeCreate, RecipeUpdate, VisionExtractRequest, VariantCreateRequest
 
 import os
+import sys, os
+_scripts_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "scripts"))
+if _scripts_dir not in sys.path:
+    sys.path.insert(0, _scripts_dir)
+from match_ingredients import clean_ingredient_name, auto_match_for_recipe
 
 import copy
 import json
@@ -1093,13 +1098,13 @@ def create_recipe(recipe: RecipeCreate):
         for ing in recipe.ingredients:
             conn.execute(
                 "INSERT INTO recipe_ingredients (recipe_id, name, quantity, unit, optional, item_id) VALUES (?,?,?,?,?,?)",
-                (recipe_id, clean_ingredient_name(ing.name), ing.quantity, ing.unit, int(ing.optional), ing.item_id)
+                (recipe_id, clean_ingredient_name(ing.name), ing.quantity, ing.unit, int(ing.optional), None)
             )
         # Auto-match any unlinked ingredients for this new recipe
         newly_matched = auto_match_for_recipe(conn, recipe_id)
         if newly_matched > 0:
             print(f"[auto-match] New recipe '{recipe.name}': {newly_matched} ingredients auto-matched")
-    run_knowledge_extraction()
+    # run_knowledge_extraction()
     return {"id": recipe_id, "message": "Recipe created"}
 
 
@@ -1126,9 +1131,9 @@ def update_recipe(recipe_id: int, update: RecipeUpdate):
             for ing in update.ingredients:
                 conn.execute(
                     "INSERT INTO recipe_ingredients (recipe_id, name, quantity, unit, optional, item_id) VALUES (?,?,?,?,?,?)",
-                    (recipe_id, clean_ingredient_name(ing.name), ing.quantity, ing.unit, int(ing.optional), ing.item_id)
-                )
-    run_knowledge_extraction()
+                (recipe_id, clean_ingredient_name(ing.name), ing.quantity, ing.unit, int(ing.optional), None)
+            )
+    # run_knowledge_extraction()
     return {"message": "Recipe updated"}
 
 

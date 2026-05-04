@@ -818,8 +818,8 @@ function renderRecipeDetail(el){
     metaFields.forEach(([lbl,val])=>{if(val)html+='<div class="recipe-meta-item"><div class="label">'+esc(lbl)+'</div><div class="value">'+esc(val)+'</div></div>';});
     html+='</div>';
   }
-  // Ingredients — only show old list if no instructions (instructions contain full ingredient table)
-  if((!r.instructions||!r.instructions.trim())&&r.ingredients&&r.ingredients.length){
+  // Ingredients — always show when present (separate from instructions)
+  if(r.ingredients&&r.ingredients.length){
     html+='<div class="recipe-section"><h3>Ingredients</h3><ul class="ingredient-list">';
     r.ingredients.forEach(ing=>{
       const qty=[ing.quantity,ing.unit].filter(Boolean).join(' ');

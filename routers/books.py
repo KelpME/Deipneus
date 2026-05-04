@@ -182,70 +182,63 @@ def _create_recipe_record(conn, recipe, section_id):
 
 @router.post("/api/sections/{section_id}/extract-recipes")
 def extract_recipes_section(section_id: int):
+    """Parse section markdown and return recipe data for review.
+    
+    Does NOT insert into DB — the user reviews/edits in the add-recipe modal
+    and clicks Create to actually save. This prevents the double-insert error.
+    """
+    sec_row = None
     with get_db() as conn:
-        sec = conn.execute("SELECT content FROM book_sections WHERE id = ?", (section_id,)).fetchone()
-        if not sec or not sec["content"]:
-            raise HTTPException(400, "No content to extract from")
+        sec_row = conn.execute("SELECT content FROM book_sections WHERE id = ?", (section_id,)).fetchone()
+    if not sec_row or not sec_row["content"]:
+        raise HTTPException(400, "No content to extract from")
 
-        # Write markdown to temp file and call LLM parser as subprocess
-        # (same pattern as synthesize — uses hermes venv with API access)
-        tmp_path = tempfile.mktemp(suffix=".md")
-        with open(tmp_path, "w") as f:
-            f.write(sec["content"])
+    # Write markdown to temp file and call parser as subprocess
+    tmp_path = tempfile.mktemp(suffix=".md")
+    with open(tmp_path, "w") as f:
+        f.write(sec_row["content"])
 
-        scripts_dir = _os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "scripts")
-        extractor_path = _os.path.join(scripts_dir, "extract_recipes.py")
+    scripts_dir = _os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "scripts")
+    extractor_path = _os.path.join(scripts_dir, "extract_recipes.py")
 
-        proc = subprocess.run(
-            ["/home/mee/.hermes/hermes-agent/venv/bin/python", extractor_path, tmp_path],
-            capture_output=True, text=True, timeout=180,
-        )
+    proc = subprocess.run(
+        ["/home/mee/.hermes/hermes-agent/venv/bin/python", extractor_path, tmp_path],
+        capture_output=True, text=True, timeout=180,
+    )
 
-        try:
-            os.unlink(tmp_path)
-        except OSError:
-            pass
+    try:
+        os.unlink(tmp_path)
+    except OSError:
+        pass
 
-        if proc.returncode != 0:
-            err_text = proc.stderr[:300] if proc.stderr else "unknown error"
-            raise HTTPException(500, f"Extraction failed: {err_text}")
+    if proc.returncode != 0:
+        err_text = proc.stderr[:300] if proc.stderr else "unknown error"
+        raise HTTPException(500, f"Extraction failed: {err_text}")
 
-        raw = proc.stdout.strip()
+    raw = proc.stdout.strip()
 
-        # Strip code fences if present
-        if raw.startswith("```"):
-            raw = re.sub(r'^```(?:json)?\s*\n', '', raw)
-            raw = re.sub(r'\s*```\s*$', '', raw)
+    # Strip code fences if present
+    if raw.startswith("```"):
+        raw = re.sub(r'^```(?:json)?\s*\n', '', raw)
+        raw = re.sub(r'\s*```\s*$', '', raw)
 
-        try:
-            recipes = json.loads(raw)
-            if isinstance(recipes, dict):
-                recipes = [recipes]
-        except (json.JSONDecodeError, ValueError):
-            raise HTTPException(500, f"LLM returned invalid JSON: {raw[:200]}")
+    try:
+        recipes = json.loads(raw)
+        if isinstance(recipes, dict):
+            recipes = [recipes]
+    except (json.JSONDecodeError, ValueError):
+        raise HTTPException(500, f"Parser returned invalid JSON: {raw[:200]}")
 
-        recipe_ids = []
-        recipe_data_list = []
-        for recipe in recipes:
-            if len(recipe.get("ingredients", [])) < 2:
-                continue
-            rid = _create_recipe_record(conn, recipe, section_id)
-            if rid:
-                recipe_ids.append(rid)
-                recipe_data_list.append(recipe)
-
-    if recipe_ids:
-        try:
-            import threading
-            threading.Thread(target=run_knowledge_extraction, daemon=True).start()
-        except Exception:
-            pass
+    # Filter: only keep recipes with 2+ ingredients
+    recipe_data_list = []
+    for recipe in recipes:
+        if len(recipe.get("ingredients", [])) >= 2:
+            recipe_data_list.append(recipe)
 
     return {
-        "recipe_ids": recipe_ids,
-        "count": len(recipe_ids),
+        "count": len(recipe_data_list),
         "recipes": recipe_data_list,
-        "message": f"Extracted {len(recipe_ids)} recipe(s)" if recipe_ids else "No recipes found",
+        "message": f"Found {len(recipe_data_list)} recipe(s) to review",
     }
 
 
