@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F0D0C">
+<title>Deipneus</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="banner-title">DEIPNEUS</div>
+<div class="banner-wrapper" id="bannerWrapper">
+  <img class="header-banner active" id="bannerInventory" src="/static/pixel_inventory.png" alt="">
+  <img class="header-banner" id="bannerBooks" src="/static/pixel_books.png" alt="">
+  <img class="header-banner" id="bannerRecipes" src="/static/pixel_snes_no_bg.png" alt="">
+  <img class="header-banner transition" id="bannerTransition" src="/static/pixel_transition.png" alt="" style="opacity:0">
+</div>
+<header>
+  <div class="header-top" style="padding-bottom:0">
+    <div id="headerIcon" style="display:none"></div>
+    <button class="back-btn" id="backBtn" onclick="goBack()">← BACK</button>
+  </div>
+</header>
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="switchTab('inventory')" id="tabInventory">INVENTORY</button>
+  <button class="tab-btn" onclick="switchTab('books')" id="tabBooks">BOOKS</button>
+  <button class="tab-btn" onclick="switchTab('recipes')" id="tabRecipes">RECIPES</button>
+</div>
+<div id="search-wrap">
+  <input type="text" id="search" placeholder="SEARCH&hellip;" autocomplete="off">
+</div>
+<main id="content" style="padding-bottom:80px"></main>
+
+<div class="bottom-bar" id="bottomBarInventory">
+  <button class="bar-btn bar-scan" id="barScan" style="display:none" onclick="document.getElementById('analyzeFile').click()">SCAN</button>
+  <input type="file" id="analyzeFile" accept="image/*" capture="environment" onchange="analyzeImage(this)" style="display:none">
+  <button class="bar-btn bar-item" id="barAddItem" onclick="openAddModal('item')">ADD ITEM</button>
+  <button class="bar-btn bar-container" id="barAddContainer" onclick="openAddModal('container')">ADD CONTAINER</button>
+</div>
+<div class="bottom-bar" id="bottomBarBooks" style="display:none">
+  <button class="bar-btn bar-item" id="barAddBook" onclick="openAddBookModal()">NEW BOOK</button>
+  <button class="bar-btn bar-container" id="barAddSection" onclick="openAddSectionModal()">ADD SECTION</button>
+</div>
+<div class="bottom-bar" id="bottomBarRecipes" style="display:none">
+  <button class="bar-btn bar-scan" id="barRecipePhoto" onclick="document.getElementById('recipeBookFile').click()">FROM PHOTO</button>
+  <input type="file" id="recipeBookFile" accept="image/*" capture="environment" onchange="recipePhotoToBook(this)" style="display:none">
+  <button class="bar-btn bar-item" id="barAddRecipe" onclick="openRecipeModal()">ADD RECIPE</button>
+  <button class="bar-btn bar-container" id="barWhatMake" onclick="loadWhatCanIMake()">WHAT CAN I MAKE</button>
+</div>
+<div class="bottom-bar" id="bottomBarSection" style="display:none">
+  <button class="bar-btn bar-scan" id="barExtractRecipes" onclick="extractRecipesFromSection()">EXTRACT RECIPES</button>
+</div>
+<div class="bottom-bar" id="bottomBarRecipeDetail" style="display:none">
+  <!-- Populated dynamically with variation buttons -->
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

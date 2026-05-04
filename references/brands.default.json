@@ -1,0 +1,12 @@
+{
+  "brands": [],
+  "packaging": [
+    "jar", "bottle", "can", "bag", "box", "tub", "packet", "tin",
+    "container", "package", "pack", "pouch"
+  ],
+  "modifiers": [
+    "organic", "natural", "pure", "raw", "stone ground", "super-fine",
+    "super fine", "unbleached", "enriched", "premium", "finest", "fresh",
+    "100%"
+  ]
+}

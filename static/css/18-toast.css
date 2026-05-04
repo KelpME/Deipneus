@@ -1,0 +1,22 @@
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;top:16px;left:50%;
+  transform:translateX(-50%) translateY(-100px);
+  background:var(--bg-secondary);
+  border:1px solid var(--accent);
+  border-top:2px solid var(--accent);
+  color:var(--fg);
+  padding:10px 20px;
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  z-index:400;
+  opacity:0;
+  transition:all .3s;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{border-color:var(--success);border-top-color:var(--success)}
+.toast.error{border-color:var(--error);border-top-color:var(--error)}
+

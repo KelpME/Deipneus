@@ -1,0 +1,67 @@
+/* ═══ REVIEW MODAL ═══ */
+.review-list{max-height:40vh;overflow-y:auto}
+.review-row{
+  display:flex;gap:6px;align-items:center;
+  margin-bottom:6px;
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.review-name{
+  flex:1;
+  padding:8px 10px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:border-color .2s;
+}
+.review-name:focus{border-color:var(--accent)}
+.review-qty{
+  width:60px;
+  padding:8px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Courier New',monospace;
+  font-size:14px;
+  text-align:center;
+  outline:none;
+}
+.review-remove{
+  background:none;border:none;
+  color:var(--error);
+  font-size:16px;
+  cursor:pointer;
+  padding:4px 6px;
+}
+.review-norm{
+  background:none;border:none;
+  color:var(--fg-tertiary);
+  font-size:14px;
+  cursor:pointer;
+  padding:4px 6px;
+  transition:color .15s;
+}
+.review-norm:hover{color:var(--accent)}
+.review-norm:disabled{opacity:.3;cursor:default}
+.btn-norm-all{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--accent-dim);
+  padding:6px 10px;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s;
+  margin-bottom:12px;
+  display:inline-block;
+}
+.btn-norm-all:hover{
+  background:var(--accent-dim);
+}
+

@@ -1,0 +1,36 @@
+/* ═══ TAB BAR ═══
+   Terminal-style segmented control */
+.tab-bar{
+  display:flex;
+  padding:0;
+  background:var(--bg-secondary);
+  gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:1;
+  padding:10px 16px;
+  border:none;
+  background:transparent;
+  color:var(--fg-tertiary);
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s var(--ease);
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+}
+.tab-btn:hover{
+  color:var(--fg-secondary);
+}
+.tab-btn.active{
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+  font-weight:700;
+}
+

@@ -1,0 +1,25 @@
+/* ═══ CARD ACTIONS ═══ */
+.card-actions{
+  display:flex;
+  border-top:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+}
+.card-actions button{
+  flex:1;
+  padding:8px;
+  border:none;
+  background:none;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  color:var(--fg-tertiary);
+  transition:color .15s;
+}
+.card-actions button:active{background:rgba(255,255,255,.03)}
+.card-actions button.edit:hover{color:var(--accent)}
+.card-actions button.move:hover{color:var(--warning)}
+.card-actions button.delete:hover{color:var(--error)}
+.card-actions button+button{border-left:1px solid var(--border)}
+

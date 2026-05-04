@@ -1,0 +1,72 @@
+{
+  "_comment": "Auto-generated from 'The Elements of Baking' scan. Edit sections after rescanning.",
+  "source_book": "The Elements of Baking",
+  "version": 1,
+
+  "method_families": {
+    "Buttery Vanilla Cake":   {"egg": "Reverse creaming",   "eggless": "Wet+dry"},
+    "Chocolate Cake":         {"egg": "Universal",          "eggless": "Universal"},
+    "Vanilla Swiss Roll":     {"egg": "Whipping eggs+sugar","eggless": "Wet+dry"},
+    "Vanilla Cupcakes":       {"egg": "Reverse creaming",   "eggless": "Wet+dry"},
+    "Choc Chip Muffins":      {"egg": "Universal",          "eggless": "Universal"},
+    "Cocoa Brownies":         {"egg": "Heating (sugar+eggs over water)", "eggless": "Sugar syrup (sugar+milk in saucepan)"},
+    "Chocolate Brownies":     {"egg": "Whipping (eggs+sugar to ribbon stage)", "eggless": "Sugar syrup + melted chocolate"},
+    "Cut-Out Sugar Cookies":  {"egg": "Universal",          "eggless": "Universal"},
+    "Shortbread Biscuits":    {"egg": "Creaming (butter+flour+egg)", "eggless": "Same with milk"},
+    "Choc Chip Cookies":      {"egg": "Universal",          "eggless": "Universal"},
+    "Lemon Crinkle Cookies":  {"egg": "Universal",          "eggless": "Universal"},
+    "Shortcrust Pastry":      {"egg": "Single method",      "eggless": "Milk instead of eggs"},
+    "Flaky Pie Crust":        {"egg": "Single method (no egg)", "eggless": "Same"},
+    "British Scones":         {"egg": "Single method",      "eggless": "Milk instead of eggs"},
+    "American Buttermilk Biscuits": {"egg": "Single method (no egg)","eggless": "Same"},
+    "Crêpes":                 {"egg": "Single method",      "eggless": "Milk (increased flour)"},
+    "Fluffy Pancakes":        {"egg": "Single method",      "eggless": "Wet+dry (increased flour + vinegar)"},
+    "Baked Cheesecake":       {"egg": "Single method (140°C/275°F)", "eggless": "160°C/325°F, cornflour adjustment"}
+  },
+
+  "variant_gaps": {},
+  "standalone_diet_sections": [],
+
+  "xanthan_amounts": {
+    "cookies_single_gf":     "¼ tsp per 120g GF flour",
+    "cookies_gf_vegan":      "½–¾ tsp per 120g GF flour",
+    "cakes_gf":              "¼ tsp per 120g GF flour",
+    "muffins_gf":            "½ tsp per 120g GF flour (consistency, not crumbliness)",
+    "muffins_gf_vegan":      "½ tsp per 120g GF flour",
+    "swiss_roll_gf":         "½ tsp per 120g GF flour (¾ tsp if GF Vegan)",
+    "crepes_pancakes_gf":    "¼ tsp per 120g GF flour",
+    "pastry_gf":             "½ tsp per 120g GF flour (more elasticity needed)",
+    "scones_gf":             "½ tsp per 120g GF flour + psyllium (1g/120g)",
+    "biscuits_gf":           "1 tsp per 120g GF flour + psyllium (1.5g/120g)",
+    "brownies_gf_vegan":     "extra ⅛ tsp baking powder + 30g GF flour blend per egg removed"
+  },
+
+  "psyllium_ratios": {
+    "scones": "1g (½ tsp) whole psyllium per 120g GF flour + xanthan",
+    "biscuits": "1.5g (1 tsp) whole psyllium per 120g GF flour + xanthan (2g/1 tsp)",
+    "bread_non_enriched": "25g whole psyllium per 420g total flour blend (110% hydration, 43% starch, 6% binder)",
+    "bread_enriched_brioche": "15g whole psyllium per 320g total flour + 5g xanthan (88% hydration, psyllium:xanthan 3:1)"
+  },
+
+  "gf_blend": {
+    "ratio": "50/25/25 (starchy / lighter protein / heavier protein)",
+    "go_to": {
+      "starchy": "500g tapioca starch",
+      "lighter_protein": "250g millet flour",
+      "heavier_protein": "250g sorghum flour"
+    },
+    "alternatives": {
+      "starchy": ["arrowroot starch", "cornflour", "cornstarch", "potato starch"],
+      "lighter_protein": ["superfine brown rice flour", "millet flour"],
+      "heavier_protein": ["light buckwheat flour", "oat flour", "sorghum flour", "white teff flour"]
+    }
+  },
+
+  "fat_ratio_changes": {
+    "_note": "How butter/fat amounts change for GF variants vs regular",
+    "sugar_cookies_gf": {"regular": "225g melted", "gf": "180g softened", "delta": "-20% + state change"},
+    "choc_chip_cookies_gf": {"regular": "150g melted", "gf": "100g softened", "delta": "-33% + state change"},
+    "shortbread_gf": {"regular": "85g butter", "gf": "85g butter", "delta": "same amount"},
+    "brownies_gf_vegan": {"regular": "170g melted", "gf_vegan": "115g softened", "delta": "-32% + state change"}
+  }
+}

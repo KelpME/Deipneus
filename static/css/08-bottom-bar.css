@@ -1,0 +1,57 @@
+/* ═══ BOTTOM BAR ═══
+   Terminal-style action buttons */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;
+  display:flex;gap:0;
+  padding:0;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  touch-action:manipulation;
+}
+.bottom-bar .bar-btn{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:14px 12px;
+  min-height:48px;
+  border:none;
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.bottom-bar .bar-btn:active{opacity:.7}
+.bottom-bar .bar-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* Recipe variation bar button styles */
+.bar-btn.bar-active{
+  background:var(--accent);color:var(--fg);
+  border-left:1px solid var(--border);border-right:1px solid var(--border);
+}
+.bar-btn.bar-view{
+  background:var(--bg-elevated);color:var(--fg-secondary);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+}
+.bar-btn.bar-create{
+  background:var(--bg-elevated);color:var(--accent);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+}
+
+/* Terminal button colors */
+.bar-btn.bar-scan{
+  background:var(--accent);color:var(--fg);
+}
+.bar-btn.bar-item{
+  background:var(--bg-elevated);color:var(--fg-secondary);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+}
+.bar-btn.bar-container{
+  background:var(--bg-elevated);color:var(--fg-secondary);
+}
+

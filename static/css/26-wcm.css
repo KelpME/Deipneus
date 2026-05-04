@@ -1,0 +1,80 @@
+/* ═══ WHAT CAN I MAKE ═══
+   Shows which recipes are complete vs missing ingredients */
+.wcm-group{
+  border:1.5px dashed var(--border);
+  margin-bottom:16px;
+}
+.wcm-group-header{
+  padding:10px 14px;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--fg-secondary);
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,.15);
+}
+.wcm-group-header span{
+  color:var(--accent);
+}
+.wcm-item{
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .15s;
+  background:var(--bg-secondary);
+}
+.wcm-item:last-child{border-bottom:none}
+.wcm-item:hover{background:var(--bg-elevated)}
+.wcm-item:active{background:var(--bg)}
+.wcm-item-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:6px;
+}
+.wcm-item-name{
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--fg);
+}
+.wcm-item-count{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:12px;
+  color:var(--fg-tertiary);
+  white-space:nowrap;
+  margin-left:8px;
+}
+.wcm-bar{
+  height:3px;
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  overflow:hidden;
+  margin-bottom:4px;
+}
+.wcm-bar-fill{
+  height:100%;
+  transition:width .3s var(--ease);
+}
+.wcm-bar-fill.wcm-complete{
+  background:var(--success);
+}
+.wcm-bar-fill.wcm-partial{
+  background:var(--warning);
+}
+.wcm-missing{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:11px;
+  color:var(--fg-tertiary);
+  margin-top:4px;
+  padding-top:4px;
+  border-top:1px dashed var(--border);
+}
+.wcm-missing span{
+  color:var(--error);
+}
+

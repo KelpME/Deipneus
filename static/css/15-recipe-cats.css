@@ -1,0 +1,97 @@
+/* ═══ RECIPE CATEGORIES ═══
+   Each food type group (Bars, Cakes, etc.) gets a dashed border container */
+.recipe-category{
+  border:1.5px dashed var(--fg-tertiary);
+  padding:0;
+  margin-bottom:14px;
+}
+.recipe-cat-header{
+  padding:10px 16px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--fg-secondary);
+  transition:all .15s;
+  border-bottom:1px solid var(--border);
+}
+.recipe-cat-header:hover{color:var(--accent)}
+.recipe-cat-chevron{
+  color:var(--fg-tertiary);
+  font-size:12px;
+  transition:color .15s;
+}
+.recipe-cat-name{flex:1}
+.recipe-cat-count{
+  color:var(--fg-tertiary);
+  font-size:10px;
+  padding:2px 8px;
+  border:1px solid var(--border);
+}
+
+/* Recipe card (list entry) — renamed from recipe-card to avoid conflict with detail cards */
+.recipe-card{
+  background:var(--bg-secondary);
+  border:1px solid var(--border);
+  margin:2px 4px;
+  overflow:hidden;
+  transition:border-color .15s;
+}
+.recipe-card:hover{border-color:var(--accent)}
+.recipe-card-inner{padding:12px 14px;cursor:pointer}
+.recipe-card-top{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.recipe-card-name{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:14px;font-weight:600;
+  color:var(--fg);flex:1;
+}
+.recipe-card-badge,.badge-other{
+  font-family:'Courier New',monospace;
+  font-size:10px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 8px;
+  border:1px solid var(--border);
+  color:var(--fg-tertiary);
+}
+.recipe-card-meta{
+  display:flex;gap:12px;margin-top:6px;
+  font-family:'Courier New',monospace;
+  font-size:11px;color:var(--fg-tertiary);
+  letter-spacing:.04em;
+}
+.recipe-card-meta span{white-space:nowrap}
+
+/* Diet dropdown */
+.diet-select{
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  color:var(--fg-secondary);
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  letter-spacing:.04em;
+  padding:4px 8px;
+  max-width:160px;
+  cursor:pointer;
+  transition:border-color .15s;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2378716C' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 8px center;
+  padding-right:26px;
+}
+.diet-select:hover{border-color:var(--fg-tertiary)}
+.diet-select:focus{outline:none;border-color:var(--accent)}
+.diet-select option{
+  background:var(--bg-secondary);
+  color:var(--fg);
+  font-family:'Courier New',monospace;
+}
+
+

@@ -1,0 +1,23 @@
+/* ═══ EDIT / DELETE BUTTONS ═══ */
+.btn-convert{
+  padding:6px 14px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--fg-secondary);
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  text-align:center;
+  cursor:pointer;
+  min-width:80px;
+  transition:all .15s;
+}
+.btn-convert:hover{color:var(--accent);border-color:var(--accent)}
+.btn-convert.danger{
+  color:var(--error);
+  border-color:var(--error);
+}
+.btn-convert.danger:hover{background:var(--error);color:var(--fg)}
+

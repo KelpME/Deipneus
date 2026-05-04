@@ -1,0 +1,72 @@
+/* ═══ RECIPE CARDS ═══ (for expanded detail in list — legacy) */
+
+.recipe-section{margin-bottom:14px}
+.recipe-section h4{
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:8px;
+  padding-bottom:4px;
+  border-bottom:1px solid var(--border);
+}
+.recipe-ingredients{list-style:none}
+.recipe-ingredients li{
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:14px;
+  color:var(--fg-secondary);
+}
+.recipe-ingredients li:last-child{border-bottom:none}
+.recipe-ingredients li.have{color:var(--fg)}
+.recipe-ingredients li.missing{color:var(--fg-tertiary)}
+.recipe-ingredients li.have::before{content:"[+] ";color:var(--success)}
+.recipe-ingredients li.missing::before{content:"[ ] ";color:var(--fg-tertiary)}
+
+.recipe-instructions{list-style:none;counter-reset:step}
+.recipe-instructions li{
+  padding:8px 0 8px 36px;
+  position:relative;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:14px;
+  color:var(--fg-secondary);
+  line-height:1.5;
+  border-bottom:1px solid var(--border);
+}
+.recipe-instructions li:last-child{border-bottom:none}
+.recipe-instructions li::before{
+  counter-increment:step;
+  content:step(counter(step));
+  position:absolute;left:0;top:8px;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.05em;
+}
+
+.recipe-actions{
+  display:flex;gap:2px;
+  padding-top:12px;
+  margin-top:12px;
+  border-top:1px solid var(--border);
+}
+.recipe-actions button{
+  flex:1;
+  padding:10px;
+  border:none;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s;
+}
+.recipe-actions .btn-make{background:var(--success);color:var(--fg)}
+.recipe-actions .btn-view{background:transparent;color:var(--fg-tertiary);border:1px solid var(--border)}
+.recipe-actions .btn-view:hover{color:var(--fg);border-color:var(--fg-tertiary)}
+

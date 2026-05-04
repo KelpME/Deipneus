@@ -1,0 +1,102 @@
+/* ═══ RECIPE DETAIL VIEW ═══ */
+.recipe-detail{padding:16px 0 80px}
+.recipe-detail h2{
+  font-family:'Courier New',monospace;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--fg);
+}
+.recipe-badges{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:16px;
+}
+.recipe-badges span{
+  font-family:'Courier New',monospace;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  color:var(--fg-secondary);
+}
+.badge-baking{border-color:var(--accent-dim);color:var(--accent)}
+.badge-cooking{border-color:rgba(234,179,8,.2);color:var(--warning)}
+
+.recipe-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border:2px solid var(--accent);
+  margin-bottom:20px;
+  position:relative;
+}
+.recipe-meta-grid::before{
+  content:'';
+  position:absolute;
+  inset:3px;
+  border:1px solid var(--accent-dim);
+  pointer-events:none;
+}
+.recipe-meta-item{
+  background:var(--bg-secondary);
+  padding:14px 8px;
+  text-align:center;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.recipe-meta-item:last-child{border-right:none}
+.recipe-meta-item .label{
+  font-family:'Courier New',monospace;
+  font-size:9px;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:6px;
+}
+.recipe-meta-item .value{
+  font-family:'Courier New',monospace;
+  font-size:14px;
+  font-weight:700;
+  color:var(--fg);
+  letter-spacing:.04em;
+}
+
+.recipe-section{margin-bottom:20px}
+.recipe-section h3{
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border-bottom:1px solid var(--border);
+  padding-bottom:8px;
+  margin-bottom:12px;
+}
+.recipe-section h3 .recipe-meta{
+  font-size:10px;
+  color:var(--fg-tertiary);
+  text-transform:none;
+  letter-spacing:.04em;
+  margin-top:4px;
+}
+.recipe-badges{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:16px;
+}
+.recipe-badges span{
+  font-family:'Courier New',monospace;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  color:var(--fg-secondary);
+}
+.badge-baking{border-color:var(--accent-dim);color:var(--accent)}
+.badge-cooking{border-color:rgba(234,179,8,.2);color:var(--warning)}
+

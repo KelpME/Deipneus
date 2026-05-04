@@ -1,0 +1,35 @@
+/* ═══ CONTENT ═══ */
+main{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:8px 20px 120px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+main::-webkit-scrollbar{display:none}
+
+/* Section labels: terminal-style uppercase */
+.section-label{
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin:18px 0 8px;
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+
+/* Drag hint text at bottom of inventory */
+.drag-hint{
+  font-size:11px;
+  color:var(--fg-tertiary);
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-top:14px;
+  padding:12px 0;
+}
+

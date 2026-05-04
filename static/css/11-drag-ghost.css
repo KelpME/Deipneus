@@ -1,0 +1,14 @@
+/* ═══ DRAG GHOST ═══ */
+.drag-ghost{
+  position:fixed;pointer-events:none;z-index:300;
+  background:var(--bg-secondary);
+  border:2px solid var(--accent);
+  padding:8px 14px;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:13px;
+  font-weight:600;
+  color:var(--fg);
+  max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+

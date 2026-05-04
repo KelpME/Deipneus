@@ -1,0 +1,57 @@
+/* ═══ PHOTO UPLOAD ═══ */
+.photo-upload-area{margin-bottom:14px}
+.photo-upload-area label{
+  display:block;
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  color:var(--fg-secondary);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:6px;
+}
+.photo-preview{
+  position:relative;
+  border:1px solid var(--border);
+  background:var(--bg);
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.photo-preview img{width:100%;display:block}
+.photo-actions{
+  display:flex;gap:2px;
+  border-top:1px solid var(--border);
+}
+.photo-upload-btn,.photo-rotate-btn,.photo-remove-btn{
+  flex:1;
+  padding:8px 4px;
+  border:none;
+  background:transparent;
+  color:var(--fg-tertiary);
+  font-family:'Courier New',monospace;
+  font-size:10px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .15s;
+}
+.photo-upload-btn:hover{color:var(--accent)}
+.photo-rotate-btn:hover{color:var(--warning)}
+.photo-remove-btn:hover{color:var(--error)}
+.photo-drop{
+  border:1px dashed var(--border);
+  padding:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:border-color .15s;
+  position:relative;
+}
+.photo-drop span{
+  color:var(--fg-tertiary);
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  letter-spacing:.04em;
+  user-select:none;
+}
+.photo-drop:hover{border-color:var(--accent)}
+

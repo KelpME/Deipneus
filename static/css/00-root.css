@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════
+   DEIPNEUS — PIXEL ART WARM THEME
+   Derived from header banner pixel art palette:
+   
+   - Background: #100000 (deepest non-black maroon)
+   - Elevated: #1E0500 / #300800
+   - Foreground: #FFF8F0 (warm cream)
+   - Muted: #E0C8A0 / #A89070
+   - Accent: #F0A030 (amber/gold from pixel art)
+   - Border: #300800
+   
+   Design: Terminal/structured aesthetic with warm maroon/amber tones
+   - Sharp corners, clean borders
+   - Courier New for headings, Helvetica for body
+   ═══════════════════════════════════════════════════════ */
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  /* Pixel art header palette — warm maroon/amber theme */
+  --bg:#100000;
+  --bg-secondary:#1E0500;
+  --bg-elevated:#300800;
+  --fg:#FFF8F0;
+  --fg-secondary:#E0C8A0;
+  --fg-tertiary:#A89070;
+  --border:#300800;
+  --border-light:rgba(255,248,240,.08);
+  --accent:#F0A030;
+  --accent-dim:rgba(240,160,48,.12);
+  --accent-glow:rgba(240,160,48,.25);
+  
+  /* Semantic */
+  --success:#22C55E;--success-dim:rgba(34,197,94,.1);
+  --warning:#F08010;--warning-dim:rgba(240,128,16,.1);
+  --error:#E04040;--error-dim:rgba(224,64,64,.1);
+  --info:#F0C040;--info-dim:rgba(240,192,64,.1);
+  
+  /* Radii: Nous uses sharp edges (terminal aesthetic) */
+  --radius:0px;
+  --radius-sm:0px;
+  
+  --tap:50px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+html,body{height:100%;overflow:hidden}
+
+body{
+  /* Helvetica as primary for Nous aesthetic, Courier New for headings */
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+  display:flex;flex-direction:column;
+  letter-spacing:.02em;
+  font-size:14px;
+  line-height:1.6;
+}
+

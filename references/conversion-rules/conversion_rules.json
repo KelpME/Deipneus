@@ -1,0 +1,63 @@
+{
+  "_schema_version": 1,
+  "_source": "Open source defaults — King Arthur Baking, MinusG, BBC Food, Illinois Extension",
+  "gluten_free": {
+    "flour_rename_patterns": ["all-purpose flour", "plain flour", "wheat flour", "cake flour", "bread flour", "pastry flour", "self-rising flour"],
+    "flour_new_name": "Gluten-free flour blend",
+    "flour_rename_suffix_match": " flour",
+    "flour_rename_exclude_contains": ["gf", "gluten-free", "almond", "coconut", "rice", "oat"],
+    "xanthan_gum_per_120g_flour_tsp": {
+      "default": 0.25,
+      "bread": 0.5
+    },
+    "xanthan_gum_categories": {
+      "default": 0.25,
+      "bread": 0.5,
+      "pizza": 0.5,
+      "bun": 0.5,
+      "roll": 0.5,
+      "cookie": 0.25,
+      "cake": 0.25,
+      "muffin": 0.25,
+      "cupcake": 0.25,
+      "brownie": 0.25,
+      "pastry": 0.25,
+      "pie": 0.25,
+      "scone": 0.25
+    }
+  },
+  "dairy_free": {
+    "butter_substitutes": [
+      {"match": "butter", "exclude_contains": ["vegan", "dairy-free", "plant"], "replace_with": "vegan butter"}
+    ],
+    "milk_substitutes": [
+      {"match": "milk", "exclude_contains": ["almond", "oat", "soy", "rice", "dairy-free", "coconut", "buttermilk"], "replace_with": "dairy-free milk"}
+    ],
+    "yogurt_substitutes": [
+      {"match": "yogurt", "exclude_contains": ["vegan", "dairy-free"], "replace_with": "vegan yogurt"}
+    ],
+    "cream_cheese_substitutes": [
+      {"match": "cream cheese", "exclude_contains": ["vegan", "dairy-free"], "replace_with": "vegan cream cheese", "add_cornstarch_per_225g": 5}
+    ],
+    "sources": {
+      "butter": "MinusG Baking Co: Plant butter sticks 1:1 substitution",
+      "milk": "MinusG Baking Co: Almond, oat, coconut, rice, or soy milk",
+      "yogurt": "MinusG Baking Co: DF yogurt as 1:1 sub",
+      "cream_cheese_cornstarch": "Tasting Table: cornstarch sets vegan cheesecake"
+    }
+  },
+  "egg_free": {
+    "egg_match_patterns": ["egg", "eggs"],
+    "egg_exclude_contains": ["flax", "chia"],
+    "replacements_per_egg": [
+      {"name": "baking powder", "quantity_tsp": 0.25, "role": "aeration", "unit": "tsp", "source": "Emily Epicure, Illinois Extension"},
+      {"name": "apple cider vinegar", "quantity_tsp": 0.5, "role": "aeration-activator", "unit": "tsp", "source": "Illinois Extension, BBC Food"},
+      {"name": "milk", "quantity_tbsp": 1, "role": "moisture", "unit": "tbsp", "source": "Illinois Extension"},
+      {"name": "cornstarch", "quantity_tbsp": 1, "role": "bulk", "unit": "tbsp", "note": "cornstarch, potato starch, or arrowroot. Adds bulk that BP+vinegar alone misses — Reddit r/VeganBaking pro table: 2 tbsp starch + 3 tbsp water per egg restores volume", "source": "Reddit r/VeganBaking: professional bakery table"}
+    ],
+    "sources": {
+      "default": "Illinois Extension: vinegar + baking powder for lift in cakes",
+      "bulk": "Reddit r/VeganBaking: eggs contribute ~50g bulk. Starch replacement restores volume in cakes/muffins"
+    }
+  }
+}

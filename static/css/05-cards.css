@@ -1,0 +1,89 @@
+/* ═══ CARDS ═══
+   Sharp edges, terminal aesthetic, clean borders
+   No rounded corners — Nous uses sharp/rectangular containers */
+.card{
+  background:var(--bg-secondary);
+  border:1px solid var(--border);
+  border-radius:0px; /* Terminal aesthetic — sharp corners */
+  margin-bottom:2px; /* Tight vertical spacing like terminal rows */
+  overflow:hidden;
+  transition:all .15s var(--ease);
+  position:relative;
+}
+.card:hover{
+  border-color:var(--accent);
+}
+.card:active{
+  background:var(--bg-elevated);
+}
+.card.drag-over{
+  border-color:var(--accent);
+  background:var(--accent-dim);
+}
+.card.dragging{opacity:.3}
+
+.card-inner{
+  display:flex;align-items:center;
+  padding:12px 16px;gap:12px;
+  cursor:pointer;
+  min-height:var(--tap);
+}
+.card-icon{
+  flex-shrink:0;
+  width:56px;
+  height:56px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  background:var(--bg-elevated);
+  overflow:hidden;
+  font-size:24px;
+  line-height:1;
+  color:var(--accent);
+}
+.card-icon img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.card-body{flex:1;min-width:0}
+
+/* Card names: Helvetica, clean */
+.card-name{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:15px;
+  font-weight:600;
+  color:var(--accent);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-meta{
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  font-weight:400;
+  color:var(--fg-tertiary);
+  letter-spacing:.04em;
+  margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-count{
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-dim);
+  padding:3px 8px;
+  flex-shrink:0;
+  letter-spacing:.06em;
+}
+.card-arrow{
+  color:var(--fg-tertiary);
+  font-family:'Courier New',monospace;
+  font-size:14px;
+  flex-shrink:0;
+  transition:color .15s;
+  opacity:.5;
+}
+.card:hover .card-arrow{
+  color:var(--accent);
+  opacity:1;
+}
+

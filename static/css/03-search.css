@@ -1,0 +1,42 @@
+/* ═══ SEARCH ═══
+   Terminal-style input */
+#search-wrap{
+  padding:12px 20px 8px;
+  flex-shrink:0;
+  position:relative;
+  background:var(--bg);
+}
+#search{
+  width:100%;
+  padding:10px 14px 10px 34px;
+  border:1px solid var(--border);
+  background:var(--bg-secondary);
+  color:var(--fg);
+  font-family:'Courier New',monospace;
+  font-size:14px;
+  letter-spacing:.03em;
+  outline:none;
+  transition:border-color .2s;
+}
+#search::placeholder{
+  color:var(--fg-tertiary);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:12px;
+}
+#search:focus{
+  border-color:var(--accent);
+}
+#search-wrap::before{
+  content:">";
+  position:absolute;
+  left:30px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--accent);
+  font-size:14px;
+  font-weight:700;
+  pointer-events:none;
+  font-family:'Courier New',monospace;
+}
+

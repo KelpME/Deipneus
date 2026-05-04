@@ -1,0 +1,40 @@
+# Database
+*.db
+*.db.*
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Backups & temp
+backups/
+vision-queue/
+orig_sources/
+
+# Pre-edit snapshots
+*.pre_*
+*.bak
+*.bak2
+
+# Personal data (generate from your own scans)
+references/brands.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated knowledge (regenerated from user's own scans)
+references/knowledge/
+references/backups/
+references/conversion-rules/conversion_rules_overrides.json
+references/conversion-rules/rules_staging.json
+references/conversion-rules/rules_schema.json
+sources.txt
+docs/sources.txt
